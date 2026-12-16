@@ -1,0 +1,15 @@
+{
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_model": "qwen2.5:7b",
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_dir": "runtime/ComfyUI",
+  "workflow": "workflows/sdxl_text2img.json",
+  "checkpoint": "RealVisXL_V5.0_fp16.safetensors",
+  "width": 768,
+  "height": 1024,
+  "steps": 12,
+  "cfg": 4.5,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "negative_prompt": "child, teenager, underage, lowres, blurry, extra fingers, fused fingers, missing fingers, deformed hands, bad anatomy, extra limbs, watermark, text, logo, signature, speech balloon, anime, chibi, cartoon, plastic skin, oversaturated"
+}
