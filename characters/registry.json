@@ -1,0 +1,10 @@
+{
+  "Ishika": {
+    "image": "characters/ishika.png",
+    "prompt": "Front-facing head and shoulders portrait of Ishika, a 29-year-old South Indian woman, adult, looking at the camera, clear face, neutral expression, hair tied back, plain warm wall, soft even light, realistic photo, one person only, no text"
+  },
+  "Madhan": {
+    "image": "characters/madhan.png",
+    "prompt": "Front-facing head and shoulders portrait of Madhan, a 32-year-old South Indian man, adult, short beard, looking at the camera, clear face, neutral expression, plain warm wall, soft even light, realistic photo, one person only, no text"
+  }
+}

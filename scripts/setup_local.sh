@@ -47,6 +47,29 @@ fi
 "$ROOT/.venv/bin/pip" install -U pip
 "$ROOT/.venv/bin/pip" install -r "$ROOT/requirements.txt"
 
+COMFY="$ROOT/runtime/ComfyUI"
+if [[ ! -d "$COMFY/custom_nodes/ComfyUI_IPAdapter_plus/.git" ]]; then
+  git clone --depth 1 https://github.com/cubiq/ComfyUI_IPAdapter_plus.git "$COMFY/custom_nodes/ComfyUI_IPAdapter_plus"
+fi
+"$COMFY/.venv/bin/pip" install insightface onnxruntime
+mkdir -p "$COMFY/models/ipadapter" "$COMFY/models/loras" "$COMFY/models/clip_vision" "$COMFY/models/insightface/models"
+FACE_BIN="$COMFY/models/ipadapter/ip-adapter-faceid-plusv2_sdxl.bin"
+FACE_LORA="$COMFY/models/loras/ip-adapter-faceid-plusv2_sdxl_lora.safetensors"
+CLIP_VISION="$COMFY/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+if [[ ! -f "$FACE_BIN" ]] || [[ "$(stat -f%z "$FACE_BIN")" -lt 100000000 ]]; then
+  curl -L --fail --retry 3 -o "$FACE_BIN" "https://huggingface.co/h94/IP-Adapter-FaceID/resolve/main/ip-adapter-faceid-plusv2_sdxl.bin"
+fi
+if [[ ! -f "$FACE_LORA" ]] || [[ "$(stat -f%z "$FACE_LORA")" -lt 10000000 ]]; then
+  curl -L --fail --retry 3 -o "$FACE_LORA" "https://huggingface.co/h94/IP-Adapter-FaceID/resolve/main/ip-adapter-faceid-plusv2_sdxl_lora.safetensors"
+fi
+if [[ ! -f "$CLIP_VISION" ]] || [[ "$(stat -f%z "$CLIP_VISION")" -lt 100000000 ]]; then
+  curl -L --fail --retry 3 -o "$CLIP_VISION" "https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors"
+fi
+if [[ ! -d "$COMFY/models/insightface/models/buffalo_l" ]]; then
+  curl -L --fail --retry 3 -o /tmp/buffalo_l.zip "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip"
+  unzip -o /tmp/buffalo_l.zip -d "$COMFY/models/insightface/models"
+fi
+
 echo "Setup finished."
 echo "Run a chapter with:"
 echo "  $ROOT/.venv/bin/python $ROOT/scripts/orchestrate.py --story \"After Hours\" --chapter \"The Closed Shop\" --scene-file \"$ROOT/prompts/sample_bookstore_scene.txt\""

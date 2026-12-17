@@ -11,5 +11,14 @@
   "cfg": 4.5,
   "sampler": "dpmpp_2m",
   "scheduler": "karras",
-  "negative_prompt": "child, teenager, underage, lowres, blurry, extra fingers, fused fingers, missing fingers, deformed hands, bad anatomy, extra limbs, watermark, text, logo, signature, speech balloon, anime, chibi, cartoon, plastic skin, oversaturated"
+  "negative_prompt": "child, teenager, underage, lowres, blurry, extra fingers, fused fingers, missing fingers, deformed hands, bad anatomy, extra limbs, watermark, text, logo, signature, speech balloon, anime, chibi, cartoon, plastic skin, oversaturated",
+  "continuity_denoise": 0.58,
+  "collage_denoise": 0.7,
+  "pair_width": 1024,
+  "pair_height": 768,
+  "face_preset": "FACEID PLUS V2",
+  "face_weight": 0.75,
+  "face_weight_continuity": 0.6,
+  "faceid_v2_scale": 1.8,
+  "face_lora_strength": 0.55
 }

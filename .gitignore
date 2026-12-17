@@ -6,3 +6,7 @@ runtime/
 outputs/*
 !outputs/.gitkeep
 *.safetensors
+characters/*.png
+characters/*.jpg
+characters/*.jpeg
+characters/*.webp

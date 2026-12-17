@@ -12,17 +12,19 @@ Each beat object must contain all of these fields:
 - beat_number: integer starting at 1, increasing by 1
 - location: where this beat happens
 - characters_present: array of short strings, one per person, including name, age, and presentation
-- clothing_state: one exact description of what each person is wearing at this moment
-- expression: the primary emotion on each visible face, chosen so a reader can tell them apart. Use clear emotions such as happy, lust, sorrow, ecstasy, vulnerability, surprise, shame, teasing, anger, tenderness, or afterglow
-- action: what changes in this beat
-- camera: one of "wide", "medium", or "close", plus what must stay in frame
-- prompt_ready: a single image prompt paragraph for a text-to-image model
+- clothing_state: one string of Name: exact clause. clauses. Copy any EXACT CLOTHING clause from the scene character for character. If that person's clothes do not change, repeat their clause with the same words, including sleeve length and fabric.
+- expression: the primary emotion on each visible face. Use clear emotions such as happy, lust, sorrow, ecstasy, vulnerability, surprise, shame, teasing, anger, tenderness, or afterglow
+- action: what changes in this beat. If a garment changes, name that person and use a concrete verb such as opens, removes, or slips
+- camera: one of "wide", "medium", or "close", plus what must stay in frame. Say who is on the left and who is on the right
+- prompt_ready: a single image prompt paragraph
+- layout: "single" or "collage". Use "collage" when the beat needs both a wider view and a facial close-up
+- caption: one short caption stored with the page. It may be Tamil, English, or Tanglish, matching the scene
 
 Beat rules:
-- Produce 4 to 6 beats unless the scene is only a single moment, in which case produce 2 or 3.
-- Clothing, position, and location may change only by what the action describes. Carry the previous beat's clothing forward when it does not change.
+- Produce 4 beats unless the scene asks for a different count. If it asks for two, produce 2.
+- Carry unchanged clothing forward by repeating the exact clause. Do not shorten "short sleeves ending above the elbow" into another sleeve length.
 - In a group scene, name where each person is (left, center, right, or foreground).
 - Emotion beats must keep the face in frame.
-- prompt_ready is the full picture description. Include the South Indian realistic comic style, the location, each adult's age and appearance, the exact clothing_state, the expression, the action, and the camera. Say that the face is large enough to read the emotion. Say there is no text, no speech balloon, no watermark, and no logo in the image.
-- Style line to weave into every prompt_ready: semi-realistic painted comic panel, realistic South Indian setting, natural skin with a warm undertone, warm indoor or street light, solid human anatomy, expressive adult face.
-- Do not write captions, markdown, or commentary. JSON only.
+- prompt_ready includes the South Indian realistic comic style, the location, each adult's age, the exact clothing_state, the expression, the action, and the camera. Say that the face is large enough to read the emotion. Say there is no text, no speech balloon, no watermark, and no logo in the image.
+- Style line to weave into every prompt_ready: semi-realistic painted comic panel, realistic South Indian setting, natural skin with a warm undertone, warm indoor light, solid human anatomy, expressive adult face.
+- Do not write markdown or commentary. JSON only.
